@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3,489 commits in 30 days and 0 cloud CI minutes · David Bonet</title>
+  <meta name="description" content="How I build StarChad with a SQLite desktop app, coding agents in separate branches and a local test rig that includes a real iPhone 14.">
+  <link rel="canonical" href="https://davidbo.net/writing/factory-teardown-01.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html">davidbo.net</a>
+    <a href="../index.html#build">← Back to home</a>
+  </header>
+
+  <main>
+    <article class="essay">
+      <p class="byline">Factory teardown 01 · David Bonet · <time datetime="2026-12-20">20 Dec 2026</time></p>
+      <h1>3,489 commits in 30 days and 0 cloud CI minutes</h1>
+      <p class="lead">I wanted to build a space strategy game. Somewhere along the way I ended up writing a desktop app to keep track of what the coding agents and I had decided.</p>
+      <p>The game is <a href="https://timeriser.com/web/">StarChad</a>. It runs in the browser and on desktop. A Rust server simulates over 35,000 star systems across 846 clusters, with a SQLite database per shard and a fast binary connection to the browser.</p>
+      <p>My WebGPU target is 200,000 ships at 120 FPS on desktop. The oldest phone I support is an iPhone 14, and I keep a real one plugged into the test rig.</p>
+      <p>The repo has 12 Rust crates, 8 local tools, 1,458 <code>.rs</code> files and 1,453 <code>.ts</code> files. I counted 3,489 commits in the last 30 days, 921 of them in the last 7.</p>
+
+      <table>
+        <caption>Selected months from the 2026 Git log</caption>
+        <thead><tr><th scope="col">Month</th><th scope="col">Commits</th><th scope="col">How I worked</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Jul</th><td>115</td><td>One coding agent.</td></tr>
+          <tr><th scope="row">Sep</th><td>272</td><td>I wrote down what each part of the code owned.</td></tr>
+          <tr><th scope="row">Oct</th><td>903</td><td>I moved the game design and backlog into Game Studio.</td></tr>
+          <tr><th scope="row">Nov</th><td>3,945</td><td>Parallel branches, separate AI review and three local test streams.</td></tr>
+          <tr><th scope="row">Dec 1 to 20</th><td>2,523</td><td>Same setup. Partial month.</td></tr>
+        </tbody>
+      </table>
+      <p>That is just a count of commits. A fix for a broken test adds one to the count. So does deleting the test. Here is what I actually do to verify a change.</p>
+
+      <h2>Put the game in a database</h2>
+      <p>Say I rename a material. I could ask an AI agent to hunt through every recipe file and fix the name. Or the recipes can just point to the material with a database foreign key.</p>
+      <p>In October I moved the design out of Markdown files and dropped my external task tracker. I wrote Game Studio in Rust with <code>iced</code> and <code>wgpu</code>. It is about 57,000 lines now, backed by one SQLite database (schema v16).</p>
+      <p>Technologies, buildings, recipes, game rules, docs, tasks and open decisions all live there. I edit them in the desktop app. The coding agents read and edit the exact same rows over MCP. When an agent changes a recipe, I see it in my window within a second, and SQLite triggers log every change automatically.</p>
+      <p>The game server never opens that authoring database directly. Studio checks every link and runs economy simulations first, then exports an immutable bundle. If a chain of recipes lets a player create free energy, the export refuses to write.</p>
+      <p>The bundle also exports exact floating-point test numbers written out as raw IEEE-754 bits. The Rust game server recalculates them on load so I know the server and the studio agree down to the last bit.</p>
+
+      <h2>Do we need the timer?</h2>
+      <p>When an agent asks how long a cooldown should be, it has already decided there should be a cooldown. Quite often that is the part I disagree with.</p>
+      <p>So I keep one rule: <strong>no rule that needs extra machinery.</strong> Before adding a cap, budget, estimate or reservation, ask whether the game actually needs it or only the rule does.</p>
+      <p>In practice I get a Decision Card in Studio with one plain question about what the player sees or can do. The Rust types and file paths stay tucked away in the reasoning note. Whenever a proposal adds a timer or limit, Option 0 is always "Delete / Don't build this". I click it a lot.</p>
+      <p>Also, if I say something looks off in a screenshot on Tuesday, that is a comment on Tuesday's screenshot. By Friday an agent can turn it into a permanent rule for the whole game. Keeping remarks separate from recorded decisions stops that drift.</p>
+
+      <h2>Who gets to change what?</h2>
+      <p>I use T3 Code with frontier coding models from several providers. Each task gets its own branch and isolated folder (Git worktree). A coordinator assigns who owns which files. An agent working on graphics shaders can run at the same time as one changing the server. If two tasks need to change the network protocol, they go one at a time.</p>
+      <p>For any bug fix, the agent has to show that its new test fails when the fix is removed. Before anything merges, I open a brand-new read-only review thread to inspect the diff. The reviewer never sees the chat that wrote the code.</p>
+
+      <h2>The phone is part of the release check</h2>
+      <p>Instead of waiting on slow cloud runners with no GPU, I run 180+ checks locally on a Linux workstation in three parallel streams: end-to-end game journeys, browser checks and Rust tests. That includes TypeScript checks, 39 WebGPU scenes and 29 phone and desktop frame-budget tests.</p>
+      <p>Fifty-seven journeys need both a live server and a browser. When a stream finishes its own list, it grabs the next open journey by creating a small lock folder with <code>mkdir</code>. If the folder is already there, another stream took it first.</p>
+      <p>Safari also opens nine pages on the physical iPhone 14. That proves the shaders actually compile and render on the oldest phone I support.</p>
+      <p>The test run and the release script share one build cache keyed by commit. Whichever runs first compiles the server and frontend once, and the other reuses it.</p>
+
+      <h2>I deleted the index</h2>
+      <p>There are 1,504 short handoff notes between agents in the repo. Each big task leaves a dated Markdown file with a one-line summary on line three.</p>
+      <p>I used to keep a central index file. Every parallel agent wrote its own note and then all of them edited the same index, causing merge conflicts in the one file I did not need. So I deleted the index. Now agents just search the summaries with <code>grep</code>.</p>
+
+      <h2>What still breaks</h2>
+      <p>Any test that sleeps for a fixed number of seconds passes alone and flakes when the machine is busy. I rerun failures on their own, and a daily cleanup pass replaces fixed waits with checks for the actual state the test needs.</p>
+      <p>Old Rust build folders eat tens of gigabytes each. Finished tasks delete their own worktrees, and I cap memory on the release check so parallel builds and browsers do not bring down the machine.</p>
+      <p>I still spot stalled agent threads by hand. Next I want a nightly check over the handoff notes and failure logs to catch recurring friction automatically.</p>
+      <p>I also want a hard security wall in place before opening everything up: any agent reading untrusted email, web pages or player feedback must have zero access to deployment credentials.</p>
+
+      <h2>What I am building next</h2>
+      <p>First I am shipping StarChad on the web. Right behind it is <strong>StarChad Agent Arena</strong> (<code>arena.starchad.com</code>), where AI models run a whole space empire for a full game year so anyone can compare long-term planning against token cost, and later plug in their own agents.</p>
+      <p>Game Studio still lives inside the game repo. I am keeping a waitlist for teams that want to run it on their own codebases.</p>
+      <div class="actions">
+        <a class="primary" href="https://timeriser.com/web/">Preview StarChad <span>↗</span></a>
+        <a href="mailto:hi@davidbo.net?subject=Game%20Studio%20waitlist">Join the Studio waitlist ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <span>© 2026 David Bonet</span>
+    <a href="../index.html">← Home</a>
+    <a href="https://x.com/webbonet">X ↗</a>
+    <a href="https://github.com/DavidBM">GitHub ↗</a>
+  </footer>
+</body>
+</html>

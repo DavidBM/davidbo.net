@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Bonet · Systems engineer in Basel</title>
+  <meta name="description" content="Rust, WebGPU, SQLite, StarChad (space strategy game and AI agent benchmark), Game Studio and open systems tools.">
+  <link rel="canonical" href="https://davidbo.net/">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="stage.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">davidbo.net</a>
+    <nav aria-label="Main">
+      <a href="#build">What I build</a>
+      <a href="#get">Things to get</a>
+      <a href="#help">Open to help</a>
+      <a href="writing/factory-teardown-01.html">Writing</a>
+    </nav>
+    <a class="mail" href="mailto:hi@davidbo.net">hi@davidbo.net ↗</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>David Bonet</h1>
+        <p class="role">Systems engineer in Basel, Switzerland.</p>
+        <p>I build fast software in Rust, WebGPU and SQLite. Right now I am building a browser space strategy game (<strong>StarChad</strong>) and the desktop app I use to run parallel AI coding agents on it without breaking the code.</p>
+        <div class="actions">
+          <a class="primary" href="writing/factory-teardown-01.html">How the agent factory works <span>→</span></a>
+          <a href="#get">Things you can get ↓</a>
+          <a href="#help">Ask for help ↓</a>
+        </div>
+      </div>
+      <figure hidden>
+        <div class="plot" aria-hidden="true"><canvas></canvas></div>
+        <figcaption>
+          <div class="fig-meta">
+            <span class="fig-head"><b class="fig-num">Fig. 01/11</b> · <span class="fig-title">Loading</span></span>
+            <span class="formula"></span>
+          </div>
+          <div class="fig-controls" role="group" aria-label="Figure controls">
+            <button type="button" data-action="prev" aria-label="Previous figure">←</button>
+            <button type="button" data-action="next" aria-label="Next figure">→</button>
+            <button type="button" data-action="random" aria-label="Random figure">Random</button>
+            <button type="button" data-action="pause" hidden>Pause</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <dl aria-label="Agentic software factory numbers on 20 December 2026">
+      <div><dt>Engineer running parallel AI agents</dt><dd>1</dd></div>
+      <div><dt>Commits in 30 days</dt><dd>3,489</dd></div>
+      <div><dt>Releases in 30 days</dt><dd>190+</dd></div>
+      <div><dt>Production rollbacks on UpWill</dt><dd>0</dd></div>
+    </dl>
+
+    <section id="build">
+      <h2>What I build</h2>
+      <div>
+        <p class="lead">Large, fast systems built by one engineer coordinating parallel AI coding agents.</p>
+        <article>
+          <h3>StarChad: space strategy game and AI benchmark</h3>
+          <p class="terms">Rust · SQLite · WebGPU · browser and desktop</p>
+          <p>A persistent space strategy game whose universe keeps running after you close the tab. The Rust server simulates over 35,000 star systems and the browser engine draws up to 200,000 ships in WebGPU, tested down to a physical iPhone 14.</p>
+          <p>I also use the game as a benchmark for AI agents at <code>arena.starchad.com</code>. Instead of short chat puzzles, AI models have to run an entire space empire for a full game year, balancing energy, economy, research and combat against their token cost.</p>
+          <div class="actions">
+            <a href="https://timeriser.com/web/">Preview StarChad ↗</a>
+            <a href="https://youtube.com/@StarChadGame">YouTube ↗</a>
+          </div>
+        </article>
+        <article>
+          <h3>Game Studio: my AI coding control room</h3>
+          <p class="terms">~57,000 lines of Rust · SQLite · MCP</p>
+          <p>When ten AI agents edit the same project at once, plain text docs go stale fast. So I built a native desktop app in Rust backed by a SQLite database. I edit designs, tasks and decisions in the app, and my coding agents read and update the exact same database directly.</p>
+          <p>Every change runs in its own isolated branch, gets checked by a separate AI reviewer that never saw the original chat, and passes 180+ automated checks on my own machine before release.</p>
+          <div class="actions">
+            <a href="writing/factory-teardown-01.html">Read the factory teardown →</a>
+          </div>
+        </article>
+        <p class="aside">All 11 interactive visuals at the top of this page run live in raw WebGL2 with no libraries, including a 10,000-node network consensus simulation running in 80 KB of GPU state. Hit <strong>Random</strong> or the arrows to browse them.</p>
+      </div>
+    </section>
+
+    <section id="get">
+      <h2>Things you can get</h2>
+      <div class="projects">
+        <article>
+          <p class="terms">Read and reuse · Free</p>
+          <h3><a href="writing/factory-teardown-01.html">How 1 engineer ships 3,489 commits in 30 days with 0 cloud CI →</a></h3>
+          <p>A plain walkthrough of the database, decision cards, isolated branches and local testing that keep parallel AI agents from making a mess.</p>
+        </article>
+        <article>
+          <p class="terms">Play or test your AI · StarChad</p>
+          <h3><a href="https://timeriser.com/web/">StarChad preview and AI Arena ↗</a></h3>
+          <p>Try the live browser engine now, or follow the AI benchmark to see how frontier models handle long-term planning (and plug in your own agent when public slots open).</p>
+        </article>
+        <article>
+          <p class="terms">Give this repo to your coding agent · Open source</p>
+          <h3><a href="https://github.com/jss8649/quiet-tizen">quiet-tizen ↗</a></h3>
+          <p>Hand this repository straight to your coding agent. It inspects a Samsung TV, backs up its settings, removes unwanted apps safely and installs a fast custom home screen.</p>
+        </article>
+        <article>
+          <p class="terms">Small fast tools · Publishing to GitHub soon</p>
+          <h3>lane53 and mattecam</h3>
+          <p><strong>lane53</strong> is a tiny, fast personal VPN tunnel in Rust that hides traffic inside DNS-shaped UDP packets on Linux and Android. <strong>mattecam</strong> is a Linux virtual webcam that blurs or removes your background on the CPU at 30 FPS with no GPU needed.</p>
+          <!-- Pending github.com/DavidBM/lane53 and github.com/DavidBM/mattecam -->
+        </article>
+        <article>
+          <p class="terms">Early access software · Waitlist</p>
+          <h3>Game Studio for engineering teams</h3>
+          <p>I plan to pull my SQLite + MCP control room out of the game repo once 10 engineering leads ask for it, or the first founding team signs up. The core app will be open source (Apache 2.0), with a paid team layer for user permissions, audit logs and multi-repo locks.</p>
+          <p><a href="mailto:hi@davidbo.net?subject=Game%20Studio%20waitlist">Join the Studio waitlist ↗</a></p>
+        </article>
+        <article class="secondary">
+          <p class="terms">Live app · iPhone and Android</p>
+          <h3><a href="https://upwillapp.com">UpWill ↗</a></h3>
+          <p>A voice and text daily planner built in Rust and SQLite that connects directly to Claude.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="help">
+      <h2>Open to help</h2>
+      <div>
+        <p class="lead">If you are stuck on a hard systems problem, or trying to get real output from AI coding agents without creating a mess, send me an email.</p>
+        <p>I have a full-time engineering job, so I keep outside work focused and short: working sessions, self-serve tools and setup kits your own coding agents can install. No multi-week consulting sprints, no slide decks and no slow procurement.</p>
+        <article>
+          <h3>90-minute Agent Factory Tear-Down</h3>
+          <p class="terms">CHF 3.5K to 5K fixed · 90 minutes live + async prep · 100% credited</p>
+          <p>Send me your repo layout, tests and current agent workflow ahead of time. On the call we map out safe security boundaries for your agents, how to stop parallel branches from colliding, simple decision cards and an independent review step. If you license Studio within 30 days, 100% of this fee goes toward it.</p>
+        </article>
+        <article>
+          <h3>Studio Founding Design Partners</h3>
+          <p class="terms">CHF 12K to 18K/yr upfront · Early access waitlist · up to 2 hours live</p>
+          <p>Annual license for the self-hosted Studio team app, an agent-installable setup kit for your codebase and up to two hours live to get your tech leads running.</p>
+        </article>
+        <article>
+          <h3>VC/PE portfolio CTO clinic and technical advisory</h3>
+          <p class="terms">90 minutes for 8 to 20 CTOs · or selective advisory up to 2 hours/month</p>
+          <p>A straight technical walkthrough of how one engineer runs parallel AI agents from task to release for your portfolio CTOs, or occasional monthly advisory for Series A and B teams.</p>
+        </article>
+        <article class="secondary">
+          <h3>Just a quick question?</h3>
+          <p>If you are building something interesting in Rust, WebGPU, SQLite, networking or AI agent tools, send a short note. If I can point you in the right direction in a quick reply, I will.</p>
+        </article>
+        <div class="actions">
+          <a class="primary" href="mailto:hi@davidbo.net">hi@davidbo.net <span>↗</span></a>
+          <a href="https://x.com/webbonet" rel="me">X (@webbonet) ↗</a>
+          <a href="https://github.com/DavidBM" rel="me">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 David Bonet · Basel, Switzerland</span>
+    <a href="https://x.com/webbonet" rel="me">X ↗</a>
+    <a href="https://github.com/DavidBM" rel="me">GitHub ↗</a>
+    <a href="https://youtube.com/@StarChadGame">YouTube ↗</a>
+    <a href="https://timeriser.com">Graphics archive ↗</a>
+  </footer>
+</body>
+</html>
