@@ -38,13 +38,12 @@ header,footer,.actions,.primary { font-size:.94rem }
 header,footer { padding:1.55rem 0 }
 header { justify-content:space-between; border-bottom:1px solid var(--ink) }
 header a,footer a,.primary { text-decoration:none }
-.brand { gap:.65rem; font-size:1.3rem; font-weight:bold; letter-spacing:-.055em }
+.brand { gap:.6rem; font-size:1.3rem; font-weight:bold; letter-spacing:-.055em }
 .brand::before {
   content:"";
-  width:1.45rem;
+  width:.75rem;
   aspect-ratio:1;
-  background:linear-gradient(white,white) center/58% 18% no-repeat,
-              linear-gradient(white,white) center/18% 58% no-repeat, var(--signal);
+  background:var(--signal);
 }
 .mail { font-family:var(--mono); font-size:.85rem }
 footer { border-top:1px solid var(--ink); color:var(--muted); flex-wrap:wrap }
