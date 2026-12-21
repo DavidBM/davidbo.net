@@ -1,4 +1,4 @@
-// Fig. 03 — Holomorphic caustic optics (exact Cauchy-Riemann normals + saddle dispersion)
+// Fig. 03: Holomorphic caustic optics (exact Cauchy-Riemann normals + saddle dispersion)
 const VERTEX = `#version 300 es
 void main() {
   vec2 p = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.);

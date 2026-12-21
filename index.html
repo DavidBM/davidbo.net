@@ -3,20 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Bonet · Systems engineer in Basel</title>
-  <meta name="description" content="Rust, WebGPU, SQLite, StarChad (space strategy game and AI agent benchmark), Game Studio and open systems tools.">
+  <title>David Bonet · Systems engineer &amp; agentic software factory</title>
+  <meta name="description" content="Spanish systems engineer based in Basel. Building StarChad (35,000-system space strategy game and AI benchmark) with Game Studio (SQLite + MCP).">
+  <meta name="author" content="David Bonet">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#f8f8f4">
   <link rel="canonical" href="https://davidbo.net/">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="stage.js"></script>
+  <link rel="alternate" type="application/atom+xml" title="David Bonet · Writing" href="https://davidbo.net/feed.xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="davidbo.net">
+  <meta property="og:title" content="David Bonet · Systems engineer and agentic software factory">
+  <meta property="og:description" content="One engineer shipping 3,489 StarChad commits in 30 days with parallel AI agents, Game Studio (SQLite + MCP), and 11 live raw WebGL2 simulations.">
+  <meta property="og:url" content="https://davidbo.net/">
+  <meta property="og:image" content="https://davidbo.net/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="David Bonet personal site preview showing a live 10,000-node GPU Paxos simulation in WebGL2 alongside 3,489 commits in 30 days and 0 cloud CI minutes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@webbonet">
+  <meta name="twitter:creator" content="@webbonet">
+  <meta name="twitter:title" content="David Bonet · Systems engineer and agentic software factory">
+  <meta name="twitter:description" content="One engineer shipping 3,489 StarChad commits in 30 days with parallel AI agents, Game Studio (SQLite + MCP), and 11 live raw WebGL2 simulations.">
+  <meta name="twitter:image" content="https://davidbo.net/og-card.png">
+  <meta name="twitter:image:alt" content="David Bonet personal site preview showing a live 10,000-node GPU Paxos simulation in WebGL2.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://davidbo.net/#website",
+        "url": "https://davidbo.net/",
+        "name": "davidbo.net",
+        "description": "Systems engineering, StarChad, Game Studio (SQLite + MCP), and parallel AI coding factories by David Bonet.",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://davidbo.net/#david-bonet" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://davidbo.net/#webpage",
+        "url": "https://davidbo.net/",
+        "name": "David Bonet · Systems engineer and agentic software factory",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://davidbo.net/#website" },
+        "mainEntity": { "@id": "https://davidbo.net/#david-bonet" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://davidbo.net/#david-bonet",
+        "name": "David Bonet",
+        "alternateName": "David Bonet Montes",
+        "url": "https://davidbo.net/",
+        "image": "https://davidbo.net/og-card.png",
+        "email": "mailto:hi@davidbo.net",
+        "jobTitle": "Systems Engineer",
+        "nationality": { "@type": "Country", "name": "Spain" },
+        "homeLocation": { "@type": "Place", "name": "Basel, Switzerland" },
+        "knowsLanguage": ["English", "Spanish"],
+        "knowsAbout": ["Rust", "WebGPU", "WebGL2", "SQLite", "Model Context Protocol", "Multi-Agent Software Engineering", "Systems Programming"],
+        "sameAs": [
+          "https://x.com/webbonet",
+          "https://github.com/DavidBM"
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/stage.js"></script>
 </head>
 <body>
   <header>
-    <a class="brand" href="./index.html">davidbo.net</a>
+    <a class="brand" href="/">davidbo.net</a>
     <nav aria-label="Main">
       <a href="#build">What I build</a>
       <a href="#get">Things to get</a>
       <a href="#help">Open to help</a>
-      <a href="writing/factory-teardown-01.html">Writing</a>
+      <a href="/writing/">Writing</a>
     </nav>
     <a class="mail" href="mailto:hi@davidbo.net">hi@davidbo.net ↗</a>
   </header>
@@ -26,68 +94,75 @@
       <div>
         <h1>David Bonet</h1>
         <p class="role">Systems engineer based in Basel, Switzerland.</p>
-        <p>Humans are not going to out-code AI. With code cheap, the job is knowing the basics, understanding what actually runs on the hardware, and making the decisions that matter while AI does the building.</p>
+        <p>Humans are not going to out-code AI. With code cheap, the job is knowing the hardware and basics, and making the decisions that matter while AI builds. Right now I am shipping <strong>StarChad</strong> (a 35,000-system space strategy game and AI benchmark) with <strong>Game Studio</strong>, my local app for parallel coding agents.</p>
         <div class="actions">
-          <a class="primary" href="writing/factory-teardown-01.html">How I run the agent factory <span>→</span></a>
-          <a href="#get">Things you can get ↓</a>
-          <a href="#help">Ask for help ↓</a>
+          <a class="primary" href="/writing/factory-teardown-01">Read the factory teardown <span>→</span></a>
+          <a href="https://timeriser.com/web/">Preview StarChad ↗</a>
+          <a href="#help">Open to help ↓</a>
         </div>
       </div>
-      <figure hidden>
+      <figure>
         <div class="plot" aria-hidden="true"><canvas></canvas></div>
         <figcaption>
           <div class="fig-meta">
-            <span class="fig-head"><b class="fig-num">Fig. 01/11</b> · <span class="fig-title">Loading</span></span>
-            <span class="formula"></span>
+            <span class="fig-head"><b class="fig-num">Fig. 01/11</b> · <span class="fig-title">Live WebGL2 figure</span></span>
+            <span class="fig-sub"><span class="formula">Loading</span> · Raw WebGL2, 0 libs</span>
           </div>
           <div class="fig-controls" role="group" aria-label="Figure controls">
             <button type="button" data-action="prev" aria-label="Previous figure">←</button>
             <button type="button" data-action="next" aria-label="Next figure">→</button>
             <button type="button" data-action="random" aria-label="Random figure">Random</button>
+            <button type="button" data-action="share" aria-label="Copy link to current figure" hidden>Link</button>
             <button type="button" data-action="pause" hidden>Pause</button>
           </div>
         </figcaption>
       </figure>
     </div>
 
-    <dl aria-label="Agentic software factory numbers on 20 December 2026">
-      <div><dt>Engineer running parallel AI agents</dt><dd>1</dd></div>
-      <div><dt>Commits in 30 days</dt><dd>3,489</dd></div>
-      <div><dt>Releases in 30 days</dt><dd>190+</dd></div>
-      <div><dt>Production rollbacks on UpWill</dt><dd>0</dd></div>
+    <dl aria-label="Measured factory and shipping numbers as of 20 December 2026">
+      <div><dt>Engineer coordinating parallel AI agents</dt><dd>1</dd></div>
+      <div><dt>StarChad commits in 30 days</dt><dd>3,489</dd></div>
+      <div><dt>StarChad staging builds (30 days)</dt><dd>190+</dd></div>
+      <div><dt>Production rollbacks on UpWill (live iOS &amp; Android)</dt><dd>0</dd></div>
     </dl>
+    <p class="metrics-meta">Measured 20 Dec 2026 · StarChad covers the 30 days ending 20 Dec 2026; UpWill covers live releases since Sep 2026.</p>
 
     <section id="build">
       <h2>What I build</h2>
       <div>
-        <p class="lead">Large, fast systems built by one engineer coordinating parallel AI coding agents.</p>
-        <ul class="principles">
-          <li><strong>Basics and hardware over tech checklists.</strong> Specific tools matter less than understanding what happens underneath. For example, fit a GPU simulation inside L2 cache and it stays low-power on most devices. Or take SQLite: it has one writer and many readers, so if writes need to scale, you shard it. I tend to reach for simple, solid pieces like Rust for reliability and low-level control, the web for easy distribution, and SQLite for its testability and clean model.</li>
-          <li><strong>Code is cheap now.</strong> Humans will not out-code AI, and 10x to 20x speedups are already real. Because we no longer write code mainly to protect expensive human typing time, we can do things that used to be out of reach even for a 10-person team: building StarChad on a custom WebGPU engine instead of an off-the-shelf one, running huge tested refactors, and using formal verification to make code genuinely malleable.</li>
-          <li><strong>Expand, test, then cut 90%.</strong> When coding is cheap, heavy upfront planning stops being the best way to save time. Try the wild ideas, let AI build them, see what actually works, and cut back to the 10% that deserves to stay. The cut is where the learning gets encoded.</li>
-          <li><strong>Humans own the decisions that matter.</strong> With proper context, AI can make day-to-day choices on its own and pull you in only for the core product and architecture decisions.</li>
-          <li><strong>Build your own local tools.</strong> Custom software is so cheap now that the open-source and off-the-shelf tradeoff has changed. For local work, building a tool that fits your exact workflow is often better than learning pre-made software that only half fits. That is why I dropped external trackers and built Game Studio directly around StarChad.</li>
-        </ul>
+        <p class="lead">Real systems built by one engineer coordinating parallel AI coding agents.</p>
         <article>
           <h3>StarChad: space strategy game and AI benchmark</h3>
-          <p class="terms">Rust · SQLite · WebGPU · browser and desktop</p>
-          <p>A persistent space strategy game whose universe keeps running after you close the tab. The Rust server simulates over 35,000 star systems and the browser engine draws up to 200,000 ships in WebGPU, tested down to a physical iPhone 14.</p>
-          <p>I also use the game as a benchmark for AI agents at <code>arena.starchad.com</code>. Instead of short chat puzzles, AI models have to run an entire space empire for a full game year, balancing energy, economy, research and combat against their token cost.</p>
-          <div class="actions">
+          <p class="terms">Rust · SQLite · custom WebGPU · browser and desktop</p>
+          <p>A persistent space strategy game whose universe keeps running after you close the tab. The Rust server simulates over 35,000 star systems, and the custom WebGPU engine targets 200,000 ships at 120 FPS on desktop, with every release verified on a physical iPhone 14.</p>
+          <p>The same deterministic engine powers <strong>StarChad Agent Arena</strong> (opening soon at <code>arena.starchad.com</code>). Instead of short chat puzzles, AI models run a whole space empire for a full game year so anyone can compare long-term planning against token cost.</p>
+          <div class="card-cta">
             <a href="https://timeriser.com/web/">Preview StarChad ↗</a>
+            <a href="mailto:hi@davidbo.net?subject=StarChad%20Agent%20Arena%20updates">Get Arena access updates ↗</a>
             <a href="https://youtube.com/@StarChadGame">YouTube ↗</a>
           </div>
         </article>
         <article>
           <h3>Game Studio: my AI coding control room</h3>
           <p class="terms">~57,000 lines of Rust · SQLite · MCP</p>
-          <p>When ten AI agents edit the same project at once, plain text docs go stale fast. So I built a native desktop app in Rust backed by a SQLite database. I edit designs, tasks and decisions in the app, and my coding agents read and update the exact same database directly.</p>
-          <p>Every change runs in its own isolated branch, gets checked by a separate AI reviewer that never saw the original chat, and passes 180+ automated checks on my own machine before release.</p>
-          <div class="actions">
-            <a href="writing/factory-teardown-01.html">Read the factory teardown →</a>
+          <p>When ten AI agents edit the same project at once, plain text docs go stale fast. So I built a native desktop app in Rust backed by a single SQLite database. I edit designs, tasks and Decision Cards in the app, and my coding agents read and update the exact same database directly over MCP.</p>
+          <p>Every change runs in its own isolated branch, gets checked by a fresh read-only AI reviewer that never saw the original chat, and passes 180+ automated checks on my local machine (0 cloud CI minutes) before shipping.</p>
+          <div class="card-cta">
+            <a href="/writing/factory-teardown-01">Read the factory teardown →</a>
+            <a href="mailto:hi@davidbo.net?subject=Game%20Studio%20waitlist">Join the Studio waitlist ↗</a>
           </div>
         </article>
-        <p class="aside">All 11 interactive visuals at the top of this page run live in raw WebGL2 with no libraries, including a 10,000-node network consensus simulation running in 80 KB of GPU state. Hit <strong>Random</strong> or the arrows to browse them.</p>
+        <div class="principles-block">
+          <h3>How I build with AI</h3>
+          <p class="terms">Five lessons from shipping StarChad and Game Studio · plus 11 live raw-WebGL2 figures above (0 libraries, including a 10,000-node GPU Paxos simulation in 80 KB of state)</p>
+          <ul class="principles">
+            <li><strong>Basics and hardware over tech checklists.</strong> Understanding what runs underneath beats chasing frameworks. Keeping a GPU simulation's working state inside L2 cache avoids slow, power-hungry main memory trips. SQLite has one writer and many readers, so when writes must scale, you shard it. I lean on simple, solid pieces: Rust for reliability and low-level control, the web for easy distribution, and SQLite for its testability.</li>
+            <li><strong>Code is cheap now.</strong> One engineer can take on work that used to require a small team: building StarChad on a custom WebGPU engine instead of an off-the-shelf one, running huge tested refactors, and using formal checks to keep code genuinely malleable.</li>
+            <li><strong>Expand, test, then cut 90%.</strong> Heavy upfront planning is no longer the best way to save time. Let AI build the wild ideas fast, test what works, and cut back to the 10% that deserves to stay. The cut is where the learning gets encoded.</li>
+            <li><strong>Humans own the decisions that matter.</strong> With proper context, AI can make day-to-day choices on its own and pull you in only for core product and architecture decisions.</li>
+            <li><strong>Build your own local tools.</strong> Custom software is cheap enough that building a tool for your exact workflow often beats adapting to pre-made software that only half fits. That is why I dropped external trackers and built Game Studio directly around StarChad.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -96,35 +171,36 @@
       <div class="projects">
         <article>
           <p class="terms">Read and reuse · Free</p>
-          <h3><a href="writing/factory-teardown-01.html">How 1 engineer ships 3,489 commits in 30 days with 0 cloud CI →</a></h3>
-          <p>A plain walkthrough of the database, decision cards, isolated branches and local testing that keep parallel AI agents from making a mess.</p>
+          <h3><a href="/writing/factory-teardown-01">How 1 engineer ships 3,489 commits in 30 days with 0 cloud CI →</a></h3>
+          <p>A plain walkthrough of the database, Option-0 Decision Cards, isolated branches and local testing that keep parallel AI agents from making a mess.</p>
         </article>
         <article>
-          <p class="terms">Play or test your AI · StarChad</p>
-          <h3><a href="https://timeriser.com/web/">StarChad preview and AI Arena ↗</a></h3>
-          <p>Try the live browser engine now, or follow the AI benchmark to see how frontier models handle long-term planning (and plug in your own agent when public slots open).</p>
+          <p class="terms">Play or benchmark your AI · StarChad</p>
+          <h3>StarChad preview and AI Arena</h3>
+          <p>Try the live browser engine today, or join the update list for the upcoming AI Arena benchmark when public agent slots open.</p>
+          <div class="card-cta">
+            <a href="https://timeriser.com/web/">Preview StarChad ↗</a>
+            <a href="mailto:hi@davidbo.net?subject=StarChad%20Agent%20Arena%20updates">Get Arena access updates ↗</a>
+          </div>
         </article>
         <article>
           <p class="terms">Give this repo to your coding agent · Open source</p>
           <h3><a href="https://github.com/jss8649/quiet-tizen">quiet-tizen ↗</a></h3>
-          <p>Hand this repository straight to your coding agent. It inspects a Samsung TV, backs up its settings, removes unwanted apps safely and installs a fast custom home screen.</p>
+          <p>A toolkit I built for my Samsung Tizen TV (published under my <code>jss8649</code> GitHub handle). Give it to your coding agent to check compatibility, back up settings, remove unwanted apps and install a lighter home screen. Tested on a 2025 U8000F.</p>
         </article>
+        <!-- Add lane53 and mattecam cards here once their GitHub repos are public -->
         <article>
-          <p class="terms">Small fast tools · Publishing to GitHub soon</p>
-          <h3>lane53 and mattecam</h3>
-          <p><strong>lane53</strong> is a tiny, fast personal VPN tunnel in Rust that hides traffic inside DNS-shaped UDP packets on Linux and Android. <strong>mattecam</strong> is a Linux virtual webcam that blurs or removes your background on the CPU at 30 FPS with no GPU needed.</p>
-          <!-- Pending github.com/DavidBM/lane53 and github.com/DavidBM/mattecam -->
-        </article>
-        <article>
-          <p class="terms">Early access software · Waitlist</p>
+          <p class="terms">Pre-extraction waitlist · Apache-2.0 core + paid team layer</p>
           <h3>Game Studio for engineering teams</h3>
-          <p>I plan to pull my SQLite + MCP control room out of the game repo once 10 engineering leads ask for it, or the first founding team signs up. The core app will be open source (Apache 2.0), with a paid team layer for user permissions, audit logs and multi-repo locks.</p>
-          <p><a href="mailto:hi@davidbo.net?subject=Game%20Studio%20waitlist">Join the Studio waitlist ↗</a></p>
+          <p>Studio currently lives inside the StarChad repo. I will extract it into a standalone self-hosted package once 10 engineering leads ask for it or the first founding team signs up: open-source core, plus a commercial team layer for user permissions, audit logs and multi-repo locks.</p>
+          <div class="card-cta">
+            <a href="mailto:hi@davidbo.net?subject=Game%20Studio%20waitlist">Join the Studio waitlist ↗</a>
+          </div>
         </article>
         <article class="secondary">
           <p class="terms">Live app · iPhone and Android</p>
           <h3><a href="https://upwillapp.com">UpWill ↗</a></h3>
-          <p>A voice and text daily planner built in Rust and SQLite that connects directly to Claude.</p>
+          <p>A live voice and text daily planner built in Rust and SQLite that connects directly to Claude over MCP.</p>
         </article>
       </div>
     </section>
@@ -132,32 +208,46 @@
     <section id="help">
       <h2>Open to help</h2>
       <div>
-        <p class="lead">If you are stuck on a hard systems problem, or trying to get real output from AI coding agents without creating a mess, send me an email.</p>
-        <p>I have a full-time engineering job, so I keep outside work focused and short: working sessions, self-serve tools and setup kits your own coding agents can install. No multi-week consulting sprints, no slide decks and no slow procurement.</p>
+        <p class="lead">If you are stuck on a hard systems problem, or trying to get real output from parallel AI coding agents without breaking your codebase, write to me.</p>
+        <p>Based in Basel, available in person around Basel and Zurich or remote across Europe (English or Spanish). I keep a full-time engineering job, so outside work stays sharp and bounded to at most two hours live: focused working sessions, self-serve tools and setup kits your own coding agents can install. No multi-week consulting sprints, no slide decks and no slow procurement.</p>
         <article>
           <h3>90-minute Agent Factory Tear-Down</h3>
-          <p class="terms">CHF 3.5K to 5K fixed · 90 minutes live + async prep · 100% credited</p>
-          <p>Send me your repo layout, tests and current agent workflow ahead of time. On the call we map out safe security boundaries for your agents, how to stop parallel branches from colliding, simple decision cards and an independent review step. If you license Studio within 30 days, 100% of this fee goes toward it.</p>
+          <p class="terms">CHF 3.5K (single repo) or CHF 5K (multi-repo team) · 90 min live + async prep · 100% credited</p>
+          <p>Send your repo layout, tests and current agent setup ahead of time. On the call we map safe security boundaries, file ownership rules to stop branch collisions, Option-0 Decision Cards and an independent review gate. You leave with a concise written architecture memo. If you join Studio within 30 days, 100% of this fee is credited and this 90-minute session counts toward the two-hour live cap (leaving 30 minutes of follow-up onboarding).</p>
+          <div class="card-cta">
+            <a href="mailto:hi@davidbo.net?subject=90-min%20Agent%20Factory%20Tear-Down&amp;body=Team%20size%3A%0ARepo%20%2F%20stack%20setup%3A%0ATop%20agent%20bottleneck%3A">Book a 90-min tear-down ↗</a>
+          </div>
         </article>
         <article>
           <h3>Studio Founding Design Partners</h3>
-          <p class="terms">CHF 12K to 18K/yr upfront · Early access waitlist · up to 2 hours live</p>
-          <p>Annual license for the self-hosted Studio team app, an agent-installable setup kit for your codebase and up to two hours live to get your tech leads running.</p>
+          <p class="terms">CHF 12K to 18K/yr founding commitment · launches on extraction · up to 2 hrs live total</p>
+          <p>Reserve an annual license for the standalone self-hosted Studio team app (extracted directly from my StarChad control room with your team as an anchor user), an agent-installable setup kit for your repo and up to two hours total live onboarding with your tech leads (30 minutes if upgrading from a 90-minute tear-down).</p>
+          <div class="card-cta">
+            <a href="mailto:hi@davidbo.net?subject=Game%20Studio%20Founding%20Partner&amp;body=Team%20size%3A%0AStack%3A%0AWhat%20you%20want%20Studio%20to%20govern%3A">Apply as a founding partner ↗</a>
+          </div>
         </article>
         <article>
-          <h3>VC/PE portfolio CTO clinic and technical advisory</h3>
-          <p class="terms">90 minutes for 8 to 20 CTOs · or selective advisory up to 2 hours/month</p>
-          <p>A straight technical walkthrough of how one engineer runs parallel AI agents from task to release for your portfolio CTOs, or occasional monthly advisory for Series A and B teams.</p>
+          <h3>VC/PE portfolio CTO clinic</h3>
+          <p class="terms">CHF 10K to 15K fixed (or free for funds making warm introductions to 5+ Series A/B CTOs) · 90 min one-off live session</p>
+          <p>A straight technical walkthrough for 8 to 20 portfolio CTOs on how one engineer runs parallel AI agents from task to verified release, covering sandboxing, verification and multi-branch discipline, plus live Q&amp;A and a written summary.</p>
+          <div class="card-cta">
+            <a href="mailto:hi@davidbo.net?subject=Portfolio%20CTO%20Clinic&amp;body=Fund%20%2F%20group%3A%0AApprox.%20CTO%20count%3A%0ATiming%3A">Request a portfolio clinic ↗</a>
+          </div>
         </article>
         <article class="secondary">
           <h3>Just a quick question?</h3>
           <p>If you are building something interesting in Rust, WebGPU, SQLite, networking or AI agent tools, send a short note. If I can point you in the right direction in a quick reply, I will.</p>
+          <div class="card-cta">
+            <a href="mailto:hi@davidbo.net?subject=Quick%20technical%20question">Send a quick note ↗</a>
+          </div>
         </article>
         <div class="actions">
           <a class="primary" href="mailto:hi@davidbo.net">hi@davidbo.net <span>↗</span></a>
+          <button type="button" class="copy-btn" data-copy-email="hi@davidbo.net" hidden>Copy email</button>
           <a href="https://x.com/webbonet" rel="me">X (@webbonet) ↗</a>
           <a href="https://github.com/DavidBM" rel="me">GitHub ↗</a>
         </div>
+        <p class="reply-note">Send your stack and top bottleneck. Typical reply within 24 hours.</p>
       </div>
     </section>
   </main>
@@ -168,6 +258,7 @@
     <a href="https://github.com/DavidBM" rel="me">GitHub ↗</a>
     <a href="https://youtube.com/@StarChadGame">YouTube ↗</a>
     <a href="https://timeriser.com">Graphics archive ↗</a>
+    <a href="/feed.xml">Feed ↗</a>
   </footer>
 </body>
 </html>

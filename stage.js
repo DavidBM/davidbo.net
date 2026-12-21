@@ -1,4 +1,4 @@
-// Gallery stage controller for davidbo.net — warm paper canvas hosting 9 lazy-loaded WebGL2 figures.
+// Gallery stage controller for davidbo.net: warm paper canvas hosting 11 lazy-loaded WebGL2 figures.
 (() => {
   const FIGURES = [
     { id: 'lensing',       num: '01', path: './figures/01-lensing.js' },
@@ -14,6 +14,47 @@
     { id: 'graph-routing', num: '11', path: './figures/11-graph-routing.js' }
   ];
 
+  // Progressive-enhancement copy-email and copy-link buttons (works even if WebGL is disabled).
+  async function copyWithFallback(text, promptLabel) {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {}
+    }
+    window.prompt(promptLabel, text);
+    return false;
+  }
+
+  for (const btn of document.querySelectorAll('[data-copy-email]')) {
+    const orig = btn.textContent;
+    let timer = 0;
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      const addr = btn.dataset.copyEmail || 'hi@davidbo.net';
+      const copied = await copyWithFallback(addr, 'Copy email address:');
+      if (copied) {
+        clearTimeout(timer);
+        btn.textContent = 'Copied ' + addr;
+        timer = setTimeout(() => { btn.textContent = orig; }, 2000);
+      }
+    });
+  }
+  for (const btn of document.querySelectorAll('[data-copy-link]')) {
+    const orig = btn.textContent;
+    let timer = 0;
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      const target = btn.dataset.copyLink || location.href;
+      const copied = await copyWithFallback(target, 'Copy link:');
+      if (copied) {
+        clearTimeout(timer);
+        btn.textContent = 'Link copied';
+        timer = setTimeout(() => { btn.textContent = orig; }, 2000);
+      }
+    });
+  }
+
   const figure = document.querySelector('figure');
   const plot = figure?.querySelector('.plot');
   const canvas = plot?.querySelector('canvas');
@@ -23,6 +64,7 @@
   const prevBtn = figure?.querySelector('[data-action="prev"]');
   const nextBtn = figure?.querySelector('[data-action="next"]');
   const randBtn = figure?.querySelector('[data-action="random"]');
+  const shareBtn = figure?.querySelector('[data-action="share"]');
   const pauseBtn = figure?.querySelector('[data-action="pause"]');
   if (!figure || !plot || !canvas) return;
 
@@ -41,7 +83,13 @@
   let loadSeq = 0;
   let paperFallback = null;
 
-  let visible = !window.IntersectionObserver;
+  function isNearViewport() {
+    const r = plot.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    return r.width > 0 && r.height > 0 && r.bottom >= -60 && r.top <= vh + 60;
+  }
+
+  let visible = isNearViewport();
   let paused = motion.matches;
   let frame = 0;
   let last = 0;
@@ -92,7 +140,7 @@
   }
 
   function drawFallback() {
-    if (!activeModule?.fallback) return;
+    if (!activeModule?.fallback) return false;
     paperFallback ??= document.createElement('canvas');
     if (!paperFallback.isConnected) canvas.replaceWith(paperFallback);
     const rect = plot.getBoundingClientRect();
@@ -102,7 +150,10 @@
     paperFallback.width = w;
     paperFallback.height = h;
     const ctx = paperFallback.getContext('2d');
-    if (ctx) activeModule.fallback(ctx, w, h);
+    if (!ctx) return false;
+    activeModule.fallback(ctx, w, h);
+    paperFallback.classList.add('ready');
+    return true;
   }
 
   function renderOnce() {
@@ -117,6 +168,7 @@
       pointer: [px, py],
       reducedMotion: motion.matches
     });
+    canvas.classList.add('ready');
   }
 
   function tick(now) {
@@ -164,6 +216,7 @@
     }
     if (seq !== loadSeq) return;
 
+    canvas.classList.remove('ready');
     disposeActive();
     activeModule = mod;
     time = 0;
@@ -189,7 +242,11 @@
       url.searchParams.set('fig', meta.id);
       history.replaceState(null, '', url);
     }
-    figure.hidden = false;
+
+    // Paint the first frame synchronously before waiting on IntersectionObserver
+    // so mobile and fast-scroll visitors never see an uninitialized black canvas.
+    renderOnce();
+    visible = isNearViewport();
     schedule();
   }
 
@@ -206,6 +263,21 @@
     paused = !paused;
     schedule();
   });
+  if (shareBtn) {
+    const orig = shareBtn.textContent;
+    let timer = 0;
+    shareBtn.hidden = false;
+    shareBtn.addEventListener('click', async () => {
+      const meta = FIGURES[currentIndex];
+      const url = `https://davidbo.net/?fig=${meta.id}`;
+      const copied = await copyWithFallback(url, 'Copy figure link:');
+      if (copied) {
+        clearTimeout(timer);
+        shareBtn.textContent = 'Copied';
+        timer = setTimeout(() => { shareBtn.textContent = orig; }, 1800);
+      }
+    });
+  }
 
   plot.addEventListener('pointermove', e => {
     if (paused || motion.matches || e.pointerType === 'touch') return;
@@ -231,7 +303,10 @@
     }).observe(plot);
   }
   if (window.ResizeObserver) {
-    new ResizeObserver(() => schedule()).observe(plot);
+    new ResizeObserver(() => {
+      if (activeInstance) renderOnce();
+      schedule();
+    }).observe(plot);
   }
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', () => {

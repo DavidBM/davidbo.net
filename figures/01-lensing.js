@@ -1,4 +1,4 @@
-// Fig. 01 — Schwarzschild null geodesics (RK4 integration of d²u/dφ² + u = 3/2 u²)
+// Fig. 01: Schwarzschild null geodesics (RK4 integration of d²u/dφ² + u = 3/2 u²)
 const VERTEX = `#version 300 es
 void main() {
   vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
