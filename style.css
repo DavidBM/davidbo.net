@@ -25,6 +25,10 @@ h3 { font-size:1.45rem; letter-spacing:-.035em; line-height:1.2 }
 p { color:#393d38; text-wrap:pretty }
 p + p { margin-top:1em }
 strong { color:var(--ink) }
+.inline-app { white-space:nowrap; text-decoration:none }
+.inline-app strong { text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:.2em; text-decoration-thickness:1px }
+.inline-app:hover strong { color:var(--accent); text-decoration-color:var(--accent) }
+.inline-app img { display:inline-block; width:1.05em; height:1.05em; vertical-align:-.16em; margin-right:.28em }
 code { font:.88em var(--mono); overflow-wrap:anywhere }
 a,button { color:inherit; text-underline-offset:.27em; text-decoration-thickness:1px }
 a:hover,button:hover { color:var(--accent) }
@@ -182,6 +186,17 @@ section article p { margin-top:.75em }
 #help article:last-of-type { border-bottom:1px solid var(--rule); padding-bottom:1.5rem }
 .essay { max-width:39rem; margin:3.5rem auto; font-size:1.14rem; line-height:1.62 }
 .essay .projects { margin-top:2rem }
+.showcase-hero { padding:clamp(1.75rem, 3.2vw, 3rem) 0 clamp(1.5rem, 2.5vw, 2.25rem) }
+.showcase-head { max-width:46rem }
+.showcase-head h1 { display:flex; align-items:center; gap:.28em; margin:.22em 0 .35em }
+.title-icon { width:.82em; height:.82em; flex-shrink:0 }
+.plate { margin:0 }
+.plate-hero { margin-top:clamp(1.6rem, 3vw, 2.5rem) }
+.plate img { display:block; width:100%; height:auto; background:#090c11; border:1px solid var(--ink) }
+.plate figcaption { margin-top:.45rem; border-top:1px solid var(--rule); padding-top:.5rem }
+.plate-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.25rem, 2.2vw, 2rem); max-width:none }
+.plate-grid figcaption { flex-direction:column; gap:.2rem }
+#screenshots > div { max-width:none }
 time { white-space:nowrap }
 .essay h1 { font-size:clamp(2.6rem, 4.8vw, 4.3rem); letter-spacing:-.055em; margin:.3em 0 .55em }
 .essay h2 { font-size:1.85rem; margin:2.1em 0 .65em; letter-spacing:-.035em; scroll-margin-top:1.5rem }
@@ -271,9 +286,11 @@ th:nth-child(2),td:nth-child(2) { padding-inline:1em; font:.9em/1.5 var(--mono);
 @media (max-width:800px) {
   body { width:89%; font-size:1.05rem }
   header { flex-wrap:wrap; gap:.85rem; padding:1rem 0 }
-  header nav { order:1; width:100%; justify-content:space-between }
+  header nav { order:1; width:100%; flex-wrap:wrap; justify-content:flex-start; gap:.45rem 1.15rem }
+  header nav a { white-space:nowrap }
   .mail { font-size:.78rem }
   .hero,section { grid-template-columns:1fr; gap:1.75rem }
+  .plate-grid { grid-template-columns:1fr }
   .hero { padding:1.75rem 0 1.25rem }
   h1 { font-size:min(14.5vw, 5.2rem) }
   .hero p { max-width:32em }
