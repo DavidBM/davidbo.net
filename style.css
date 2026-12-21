@@ -151,6 +151,8 @@ section article p { margin-top:.8em }
 .projects article:first-child { border:0; padding-top:0 }
 .secondary { padding-bottom:0 }
 .secondary h3 { font-size:1.15rem }
+.principles { list-style:none; margin:1.6rem 0 0; padding:0 }
+.principles li { padding:1rem 0; border-top:1px solid var(--rule); font-size:.98rem; color:#393d38; text-wrap:pretty }
 .aside { margin-top:1.5rem; font-size:.94rem; color:var(--muted) }
 #build article:first-of-type { margin-top:1.75rem }
 #build article:last-of-type { border-bottom:1px solid var(--rule) }

@@ -26,9 +26,9 @@
       <div>
         <h1>David Bonet</h1>
         <p class="role">Systems engineer in Basel, Switzerland.</p>
-        <p>I build fast software in Rust, WebGPU and SQLite. Right now I am building a browser space strategy game (<strong>StarChad</strong>) and the desktop app I use to run parallel AI coding agents on it without breaking the code.</p>
+        <p>Humans are not going to out-code AI. With code cheap, the job is knowing the basics, understanding what actually runs on the hardware, and making the decisions that matter while AI does the building.</p>
         <div class="actions">
-          <a class="primary" href="writing/factory-teardown-01.html">How the agent factory works <span>→</span></a>
+          <a class="primary" href="writing/factory-teardown-01.html">How I run the agent factory <span>→</span></a>
           <a href="#get">Things you can get ↓</a>
           <a href="#help">Ask for help ↓</a>
         </div>
@@ -61,6 +61,12 @@
       <h2>What I build</h2>
       <div>
         <p class="lead">Large, fast systems built by one engineer coordinating parallel AI coding agents.</p>
+        <ul class="principles">
+          <li><strong>Basics and hardware over tech checklists.</strong> Specific tools matter less than understanding what happens underneath. For example, fit a GPU simulation inside L2 cache and it stays low-power on most devices. Or take SQLite: it has one writer and many readers, so if writes need to scale, you shard it. I tend to reach for simple, solid pieces like Rust for reliability and low-level control, the web for easy distribution, and SQLite for its testability and clean model.</li>
+          <li><strong>Code is cheap now.</strong> Humans will not out-code AI, and 10x to 20x speedups are already real. Because we no longer write code mainly to protect expensive human typing time, we can do things that used to be out of reach even for a 10-person team: building StarChad on a custom WebGPU engine instead of an off-the-shelf one, running huge tested refactors, and using formal verification to make code genuinely malleable.</li>
+          <li><strong>Expand, test, then cut 90%.</strong> When coding is cheap, heavy upfront planning stops being the best way to save time. Try the wild ideas, let AI build them, see what actually works, and cut back to the 10% that deserves to stay. The cut is where the learning gets encoded.</li>
+          <li><strong>Humans own the decisions that matter.</strong> With proper context, AI can make day-to-day choices on its own and pull you in only for the core product and architecture decisions.</li>
+        </ul>
         <article>
           <h3>StarChad: space strategy game and AI benchmark</h3>
           <p class="terms">Rust · SQLite · WebGPU · browser and desktop</p>
