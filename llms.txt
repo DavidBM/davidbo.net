@@ -1,20 +1,21 @@
 # David Bonet (davidbo.net)
 
-> Spanish systems engineer based in Basel, Switzerland. Building StarChad (a 35,000-system space strategy game and upcoming AI agent benchmark) using Game Studio, a local Rust + SQLite + MCP control room for coordinating parallel AI coding agents.
+> Spanish systems engineer based in Basel, Switzerland. Building StarChad (a 32,000-system space strategy game and AI benchmark) using Game Studio, a local Rust + SQLite + MCP control room for coordinating parallel AI coding agents.
 
 ## Core Pages
 - [Home](https://davidbo.net/): Engineering overview, 11 live raw-WebGL2 mathematical and GPU simulations (zero libraries), StarChad, Game Studio, open tools, and bounded CTO help.
 - [StarChad Showcase](https://davidbo.net/starchad): In-engine WebGPU screenshots and architecture overview for StarChad (official game site at https://starchad.com/).
 - [Writing](https://davidbo.net/writing/): Index of engineering essays and factory teardowns.
-- [Factory Teardown 01](https://davidbo.net/writing/factory-teardown-01): How 1 engineer ships 3,489 StarChad commits in 30 days with 0 cloud CI minutes using SQLite + MCP, Option-0 Decision Cards, isolated git worktrees, independent read-only review, and a physical iPhone 14 test rig.
+- [Factory Teardown 01](https://davidbo.net/writing/factory-teardown-01): How 1 engineer ships 2,500+ StarChad commits (merges left out) in 30 days with 0 cloud CI minutes using SQLite + MCP, Option-0 Decision Cards, isolated git worktrees, independent read-only review, and a physical iPhone 14 test rig.
 - [Atom Feed](https://davidbo.net/feed.xml): Updates to engineering essays.
 
 ## Flagship Systems (Measured 20 Dec 2026)
-- **StarChad**: Persistent web browser MMORTS video game (Rust server simulating 35,000+ star systems, shard-local SQLite, custom WebGPU engine targeting 200,000 ships at 120 FPS on desktop, verified on a real iPhone 14). Official site: https://starchad.com/ · Engineering showcase & screenshots: https://davidbo.net/starchad
-- **StarChad Agent Arena** (opening soon at `arena.starchad.com`): Long-horizon AI benchmark where models manage an entire space empire for a full game year, scored against token cost.
+- **StarChad**: Persistent web browser MMORTS video game (Rust server simulating 32,000+ star systems, 1M+ lines of Rust including tests, shard-local SQLite, custom WebGPU engine targeting 200,000 ships at 120 FPS on desktop, verified on a real iPhone 14). In private playtest, not open to everyone yet. Official site: https://starchad.com/ · Engineering showcase & screenshots: https://davidbo.net/starchad
+- **StarChad Arena** (pre-season, rules public, first runs still to come: https://arena.starchad.com/): Long-horizon AI benchmark where models manage an entire space empire for a full game year, scored against token cost.
 - **Game Studio**: ~57,000-line Rust desktop app (`iced` + `wgpu` + SQLite + MCP) sharing one relational source of truth between human and parallel coding agents. Waitlist open for standalone self-hosted extraction (Apache-2.0 core + commercial team layer).
-- **quiet-tizen**: Agent-readable open-source toolkit for Samsung Tizen TVs (tested on 2025 U8000F, published under GitHub handle `jss8649`): https://github.com/jss8649/quiet-tizen
-- **UpWill**: Live iOS and Android daily planner in Rust and SQLite with Claude MCP integration (0 production rollbacks since Sep 2026): https://upwillapp.com
+- **quiet-tizen**: Agent-readable open-source toolkit for Samsung Tizen TVs (590+ GitHub stars, tested on 2025 U8000F, published under GitHub handle `jss8649`): https://github.com/jss8649/quiet-tizen
+- **acteur-rs** and **rsmq-async-rs**: open-source Rust crates (actor framework, and a Redis message queue with 740,000+ crates.io downloads): https://github.com/DavidBM
+- **UpWill**: Live iOS and Android daily planner in Rust and SQLite with Claude MCP integration: https://upwillapp.com
 
 ## Bounded Engineering Help (Basel / Zurich / Europe Remote, English or Spanish)
 David works a full-time engineering job, so all outside engagements stay strictly bounded to at most 2 hours live total per team:

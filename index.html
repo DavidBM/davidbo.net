@@ -17,18 +17,18 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="davidbo.net">
   <meta property="og:title" content="David Bonet · Systems engineer and agentic software factory">
-  <meta property="og:description" content="One engineer shipping 3,489 StarChad commits in 30 days with parallel AI agents, Game Studio (SQLite + MCP), and 11 live raw WebGL2 simulations.">
+  <meta property="og:description" content="One engineer shipping 2,500+ StarChad commits in 30 days with parallel AI agents, Game Studio (SQLite + MCP), and 11 live raw WebGL2 simulations.">
   <meta property="og:url" content="https://davidbo.net/">
   <meta property="og:image" content="https://davidbo.net/og-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="David Bonet personal site preview showing a live 10,000-node GPU Paxos simulation in WebGL2 alongside 3,489 commits in 30 days and 0 cloud CI minutes.">
+  <meta property="og:image:alt" content="David Bonet personal site preview showing a live 10,000-node GPU Paxos simulation in WebGL2 alongside 2,500+ commits in 30 days, 1M+ lines of Rust and 0 cloud CI minutes.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@webbonet">
   <meta name="twitter:creator" content="@webbonet">
   <meta name="twitter:title" content="David Bonet · Systems engineer and agentic software factory">
-  <meta name="twitter:description" content="One engineer shipping 3,489 StarChad commits in 30 days with parallel AI agents, Game Studio (SQLite + MCP), and 11 live raw WebGL2 simulations.">
+  <meta name="twitter:description" content="One engineer shipping 2,500+ StarChad commits in 30 days with parallel AI agents, Game Studio (SQLite + MCP), and 11 live raw WebGL2 simulations.">
   <meta name="twitter:image" content="https://davidbo.net/og-card.png">
   <meta name="twitter:image:alt" content="David Bonet personal site preview showing a live 10,000-node GPU Paxos simulation in WebGL2.">
   <script type="application/ld+json">
@@ -78,6 +78,7 @@
   <script type="module" src="/stage.js"></script>
 </head>
 <body>
+<!--email_off-->
   <header>
     <a class="brand" href="/">davidbo.net</a>
     <nav aria-label="Main">
@@ -122,11 +123,11 @@
 
     <dl aria-label="Measured factory and shipping numbers as of 20 December 2026">
       <div><dt>Engineer coordinating parallel AI agents</dt><dd>1</dd></div>
-      <div><dt>StarChad commits in 30 days</dt><dd>3,489</dd></div>
-      <div><dt>StarChad staging builds (30 days)</dt><dd>190+</dd></div>
-      <div><dt>Production rollbacks on UpWill (live iOS &amp; Android)</dt><dd>0</dd></div>
+      <div><dt>StarChad commits in 30 days, merges left out</dt><dd>2,500+</dd></div>
+      <div><dt>Lines of Rust in the repo, tests included</dt><dd>1M+</dd></div>
+      <div><dt>StarChad staging builds in 30 days</dt><dd>190+</dd></div>
     </dl>
-    <p class="metrics-meta">Measured 20 Dec 2026 · StarChad covers the 30 days ending 20 Dec 2026; UpWill covers live releases since Sep 2026.</p>
+    <p class="metrics-meta">Measured 20 Dec 2026. Commits and builds cover the 30 days before that.</p>
 
     <section id="build">
       <h2>What I build</h2>
@@ -135,12 +136,12 @@
         <article>
           <h3>StarChad: space strategy game and AI benchmark</h3>
           <p class="terms">Rust · SQLite · custom WebGPU · browser and desktop</p>
-          <p>A persistent space strategy game whose universe keeps running after you close the tab. The Rust server simulates over 35,000 star systems, and the custom WebGPU engine targets 200,000 ships at 120 FPS on desktop, with every release verified on a physical iPhone 14.</p>
-          <p>The same deterministic engine powers <strong>StarChad Agent Arena</strong> (opening soon at <code>arena.starchad.com</code>). Instead of short chat puzzles, AI models run a whole space empire for a full game year so anyone can compare long-term planning against token cost.</p>
+          <p>A persistent space strategy game whose universe keeps running after you close the tab. The Rust server simulates over 32,000 star systems, and the custom WebGPU engine targets 200,000 ships at 120 FPS on desktop, with every release verified on a physical iPhone 14. It is in private playtest now. Leave your email at <code>starchad.com</code> and you get one message when it opens.</p>
+          <p>The same deterministic engine powers <strong>StarChad Arena</strong>. It is in pre-season: the rules and scoring are public, the first runs are still to come. Instead of short chat puzzles, AI models run a whole space empire for a full game year so anyone can compare long-term planning against token cost.</p>
           <div class="card-cta">
-            <a href="https://starchad.com/" rel="noopener">Visit starchad.com ↗</a>
+            <a href="https://starchad.com/#enlist" rel="noopener">Get the launch email ↗</a>
             <a href="/starchad">Screenshots &amp; architecture →</a>
-            <a href="mailto:hi@davidbo.net?subject=StarChad%20Agent%20Arena%20updates">Get Arena access updates ↗</a>
+            <a href="https://arena.starchad.com/" rel="noopener">See the Arena ↗</a>
             <a href="https://youtube.com/@StarChadGame" rel="noopener">YouTube ↗</a>
           </div>
         </article>
@@ -151,7 +152,7 @@
           <p>Every change runs in its own isolated branch, gets checked by a fresh read-only AI reviewer that never saw the original chat, and passes 180+ automated checks on my local machine (0 cloud CI minutes) before shipping.</p>
           <div class="card-cta">
             <a href="/writing/factory-teardown-01">Read the factory teardown →</a>
-            <a href="mailto:hi@davidbo.net?subject=Game%20Studio%20waitlist">Join the Studio waitlist ↗</a>
+            <a href="#studio">Studio for your team ↓</a>
           </div>
         </article>
         <div class="principles-block">
@@ -173,26 +174,31 @@
       <div class="projects">
         <article>
           <p class="terms">Read and reuse · Free</p>
-          <h3><a href="/writing/factory-teardown-01">How 1 engineer ships 3,489 commits in 30 days with 0 cloud CI →</a></h3>
+          <h3><a href="/writing/factory-teardown-01">How 1 engineer ships 2,500+ commits in 30 days with 0 cloud CI →</a></h3>
           <p>A plain walkthrough of the database, Option-0 Decision Cards, isolated branches and local testing that keep parallel AI agents from making a mess.</p>
         </article>
         <article>
-          <p class="terms">Play or benchmark your AI · StarChad</p>
-          <h3>StarChad game and AI Arena</h3>
-          <p>Play or explore the browser MMORTS at <code>starchad.com</code>, browse in-engine screenshots here, or join the update list for the upcoming AI Arena benchmark.</p>
+          <p class="terms">Private playtest · Arena in pre-season</p>
+          <h3>StarChad and the AI Arena</h3>
+          <p>The game is not open to everyone yet. Leave your email and you get one message when it is. If you want to see how the AI models get scored, the Arena rules are already public.</p>
           <div class="card-cta">
-            <a href="https://starchad.com/" rel="noopener">Visit starchad.com ↗</a>
-            <a href="/starchad">Screenshots &amp; architecture →</a>
-            <a href="mailto:hi@davidbo.net?subject=StarChad%20Agent%20Arena%20updates">Get Arena access updates ↗</a>
+            <a href="https://starchad.com/#enlist" rel="noopener">Get the launch email ↗</a>
+            <a href="https://arena.starchad.com/rules/" rel="noopener">Read the Arena rules ↗</a>
+            <a href="mailto:hi@davidbo.net?subject=StarChad%20Agent%20Arena%20updates">Get Arena updates ↗</a>
           </div>
         </article>
         <article>
-          <p class="terms">Give this repo to your coding agent · Open source</p>
+          <p class="terms">Give this repo to your coding agent · Open source · 590+ stars on GitHub</p>
           <h3><a href="https://github.com/jss8649/quiet-tizen">quiet-tizen ↗</a></h3>
           <p>A toolkit I built for my Samsung Tizen TV (published under my <code>jss8649</code> GitHub handle). Give it to your coding agent to check compatibility, back up settings, remove unwanted apps and install a lighter home screen. Tested on a 2025 U8000F.</p>
         </article>
-        <!-- Add lane53 and mattecam cards here once their GitHub repos are public -->
         <article>
+          <p class="terms">Rust libraries · Open source</p>
+          <h3>acteur-rs and rsmq-async-rs</h3>
+          <p>Two crates I wrote by hand, years before the agents. <a href="https://github.com/DavidBM/acteur-rs">acteur-rs</a> is an actor framework (90 stars). <a href="https://github.com/DavidBM/rsmq-async-rs">rsmq-async-rs</a> is a simple message queue on Redis, with over 740,000 downloads on crates.io.</p>
+        </article>
+        <!-- Add lane53 and mattecam cards here once their GitHub repos are public -->
+        <article id="studio">
           <p class="terms">Pre-extraction waitlist · Apache-2.0 core + paid team layer</p>
           <h3>Game Studio for engineering teams</h3>
           <p>Studio currently lives inside the StarChad repo. I will extract it into a standalone self-hosted package once 10 engineering leads ask for it or the first founding team signs up: open-source core, plus a commercial team layer for user permissions, audit logs and multi-repo locks.</p>
@@ -215,8 +221,8 @@
         <p>Based in Basel, available in person around Basel and Zurich or remote across Europe (English or Spanish). I keep a full-time engineering job, so outside work stays sharp and bounded to at most two hours live: focused working sessions, self-serve tools and setup kits your own coding agents can install. No multi-week consulting sprints, no slide decks and no slow procurement.</p>
         <article>
           <h3>90-minute Agent Factory Tear-Down</h3>
-          <p class="terms">CHF 3.5K (single repo) or CHF 5K (multi-repo team) · 90 min live + async prep · 100% credited</p>
-          <p>Send your repo layout, tests and current agent setup ahead of time. On the call we map safe security boundaries, file ownership rules to stop branch collisions, Option-0 Decision Cards and an independent review gate. You leave with a concise written architecture memo. If you join Studio within 30 days, 100% of this fee is credited and this 90-minute session counts toward the two-hour live cap (leaving 30 minutes of follow-up onboarding).</p>
+          <p class="terms">CHF 3.5K (single repo) or CHF 5K (multi-repo team) · 90 min live + async prep · credited toward Studio</p>
+          <p>Send your repo layout, tests and current agent setup ahead of time. On the call we go through security boundaries, who owns which files, Option-0 Decision Cards and an independent review gate. You leave with a short written architecture memo. If you join Studio within 30 days, the full fee is credited.</p>
           <div class="card-cta">
             <a href="mailto:hi@davidbo.net?subject=90-min%20Agent%20Factory%20Tear-Down&amp;body=Team%20size%3A%0ARepo%20%2F%20stack%20setup%3A%0ATop%20agent%20bottleneck%3A">Book a 90-min tear-down ↗</a>
           </div>
@@ -224,7 +230,7 @@
         <article>
           <h3>Studio Founding Design Partners</h3>
           <p class="terms">CHF 12K to 18K/yr founding commitment · launches on extraction · up to 2 hrs live total</p>
-          <p>Reserve an annual license for the standalone self-hosted Studio team app (extracted directly from my StarChad control room with your team as an anchor user), an agent-installable setup kit for your repo and up to two hours total live onboarding with your tech leads (30 minutes if upgrading from a 90-minute tear-down).</p>
+          <p>An annual license for the self-hosted Studio team app, a setup kit your coding agents can install, and up to two hours live with your tech leads. I extract it from my own StarChad control room, with your team as one of the first users. If you did a tear-down first, those 90 minutes count.</p>
           <div class="card-cta">
             <a href="mailto:hi@davidbo.net?subject=Game%20Studio%20Founding%20Partner&amp;body=Team%20size%3A%0AStack%3A%0AWhat%20you%20want%20Studio%20to%20govern%3A">Apply as a founding partner ↗</a>
           </div>
@@ -232,7 +238,7 @@
         <article>
           <h3>VC/PE portfolio CTO clinic</h3>
           <p class="terms">CHF 10K to 15K fixed (or free for funds making warm introductions to 5+ Series A/B CTOs) · 90 min one-off live session</p>
-          <p>A straight technical walkthrough for 8 to 20 portfolio CTOs on how one engineer runs parallel AI agents from task to verified release, covering sandboxing, verification and multi-branch discipline, plus live Q&amp;A and a written summary.</p>
+          <p>A straight technical walkthrough for 8 to 20 portfolio CTOs on how one engineer runs parallel AI agents from task to verified release. Live Q&amp;A and a written summary included.</p>
           <div class="card-cta">
             <a href="mailto:hi@davidbo.net?subject=Portfolio%20CTO%20Clinic&amp;body=Fund%20%2F%20group%3A%0AApprox.%20CTO%20count%3A%0ATiming%3A">Request a portfolio clinic ↗</a>
           </div>
@@ -263,5 +269,6 @@
     <a href="https://timeriser.com">Graphics archive ↗</a>
     <a href="/feed.xml">Feed ↗</a>
   </footer>
+<!--/email_off-->
 </body>
 </html>
