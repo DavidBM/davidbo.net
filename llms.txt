@@ -17,6 +17,8 @@
 - **rsmq-async-rs**: open-source Rust message queue on Redis, 740,000+ crates.io downloads: https://github.com/DavidBM/rsmq-async-rs
 
 ## Bounded Engineering Help (Basel / Zurich / Europe Remote, English or Spanish)
+
+His view: code is cheap now, and the hard part is the system around it. That means people, ownership without cross-team dependencies, hardware performance, data between systems, complexity, quality with agents, decisions that get applied mechanically, and knowing which evidence to trust.
 David works a full-time engineering job, so all outside engagements stay strictly bounded to at most 2 hours live total per team:
 - **90-minute Agent Factory Tear-Down**: CHF 3.5K (single repo) or CHF 5K (multi-repo team), includes written architecture memo; 100% credited toward Studio within 30 days (counts toward the 2-hour live cap).
 - **Studio Founding Design Partners**: CHF 12K to 18K/yr founding commitment (launches on extraction), includes up to 2 hours total live onboarding (30 min if upgrading from tear-down).

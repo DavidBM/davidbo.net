@@ -176,6 +176,7 @@ section article p { margin-top:.75em }
 .secondary h3 { font-size:1.15rem }
 .principles-block { padding:1.6rem 0 0; border-top:1px solid var(--rule) }
 .principles-block h3 { font-size:1.25rem; margin-bottom:.4rem }
+#help .principles-block { margin-top:1.75rem }
 .principles { list-style:none; margin:.9rem 0 0; padding:0 }
 .principles li { padding:.8rem 0; border-top:1px solid var(--rule); font-size:.96rem; color:#393d38; text-wrap:pretty }
 .actions a:not(.primary),.card-cta a { display:inline-block; padding-block:.22rem }
