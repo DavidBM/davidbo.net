@@ -194,6 +194,10 @@ section article p { margin-top:.75em }
 .plate-hero { margin-top:clamp(1.6rem, 3vw, 2.5rem) }
 .plate img { display:block; width:100%; height:auto; background:#090c11; border:1px solid var(--ink) }
 .plate figcaption { margin-top:.45rem; border-top:1px solid var(--rule); padding-top:.5rem }
+.shot { margin:1.5rem 0 }
+.shot img { border-color:var(--rule) }
+.shot figcaption { display:block }
+.shot.wide { width:min(88vw, 62rem); margin:2.2rem 0 2.2rem 50%; transform:translateX(-50%) }
 .plate-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.25rem, 2.2vw, 2rem); max-width:none }
 .plate-grid figcaption { flex-direction:column; gap:.2rem }
 #screenshots { grid-template-columns:1fr; row-gap:clamp(1.5rem, 2.6vw, 2.25rem) }
@@ -301,6 +305,7 @@ th:nth-child(2),td:nth-child(2) { padding-inline:1em; font:.9em/1.5 var(--mono);
   .actions { margin-top:1.25rem }
   figure { width:min(100%, 34rem); margin:auto }
   figcaption { flex-wrap:wrap }
+  .shot,.shot.wide { width:100%; margin:1.5rem 0; transform:none }
   button { min-height:36px; min-width:36px; padding:.3rem .65rem }
   dl { grid-template-columns:1fr 1fr; row-gap:1.5rem; padding:1.4rem 0 }
   dl div:nth-child(3) { padding:0; border:none }

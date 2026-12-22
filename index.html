@@ -96,7 +96,7 @@
       <div>
         <h1>David Bonet</h1>
         <p class="role">Systems engineer based in Basel, Switzerland.</p>
-        <p>Humans are not going to out-code AI. With code cheap, the job is knowing the hardware and basics, and making the decisions that matter while AI builds. Right now I am shipping <a class="inline-app" href="https://starchad.com/" rel="noopener"><img src="/starchad-icon.svg" alt="" width="20" height="20"><strong>StarChad</strong></a>, a web browser MMORTS video game and AI benchmark, built with my custom AI agentic tooling like <strong>Game Studio</strong> and more.</p>
+        <p>Humans are not going to out-code AI. With code cheap, the job is knowing the hardware and basics, and making the decisions that matter while AI builds. Right now I am shipping <a class="inline-app" href="https://starchad.com/" rel="noopener"><img src="/starchad-icon.svg" alt="" width="20" height="20"><strong>StarChad</strong></a>, a web browser MMORTS video game and AI benchmark, built with my custom AI agentic tooling like <strong>Game Studio</strong> and more. Before this I was CEO at Couragium and CTO at Omnea.</p>
         <div class="actions">
           <a class="primary" href="/writing/factory-teardown-01">Read the factory teardown <span>→</span></a>
           <a href="https://starchad.com/" rel="noopener">Visit StarChad ↗</a>
@@ -150,6 +150,10 @@
           <p class="terms">~57,000 lines of Rust · SQLite · MCP</p>
           <p>When ten AI agents edit the same project at once, plain text docs go stale fast. So I built a native desktop app in Rust backed by a single SQLite database. I edit designs, tasks and Decision Cards in the app, and my coding agents read and update the exact same database directly over MCP.</p>
           <p>Every change runs in its own isolated branch, gets checked by a fresh read-only AI reviewer that never saw the original chat, and passes 180+ automated checks on my local machine (0 cloud CI minutes) before shipping.</p>
+          <figure class="plate shot">
+            <a href="/img/studio/technology.webp"><img src="/img/studio/technology-1280.webp" alt="Game Studio technology tab: a 3D graph of thousands of linked technologies, with the list of branches on the left and the combined effects on the right." width="1280" height="761" loading="lazy"></a>
+            <figcaption>The technology tab. 2,410 technologies, all rows in the same SQLite database the agents edit.</figcaption>
+          </figure>
           <div class="card-cta">
             <a href="/writing/factory-teardown-01">Read the factory teardown →</a>
             <a href="#studio">Studio for your team ↓</a>

@@ -50,7 +50,7 @@
     "datePublished": "2026-12-20T12:00:00Z",
     "dateModified": "2026-12-22T12:00:00Z",
     "inLanguage": "en",
-    "wordCount": 1281,
+    "wordCount": 1340,
     "keywords": ["AI coding agents", "Rust", "SQLite", "MCP", "WebGPU", "Game Studio", "StarChad"],
     "isPartOf": { "@id": "https://davidbo.net/#website" },
     "author": {
@@ -109,6 +109,10 @@
       <p>In October I moved the design out of Markdown files and dropped my external task tracker. I wrote Game Studio in Rust with <code>iced</code> and <code>wgpu</code>. It is about 57,000 lines now, backed by one SQLite database (schema v16).</p>
       <p>Technologies, buildings, recipes, game rules, docs, tasks and open decisions all live there. I edit them in the desktop app. The coding agents read and edit the exact same rows over MCP. When an agent changes a recipe, I see it in my window within a second, and SQLite triggers log every change automatically.</p>
       <p>The game server never opens that authoring database directly. Studio checks every link and runs economy simulations first, then exports an immutable bundle. If a chain of recipes lets a player create free energy, the export refuses to write.</p>
+      <figure class="plate shot wide">
+        <a href="/img/studio/economy.webp"><img src="/img/studio/economy.webp" alt="Game Studio economy tab: simulated output over 15 years plotted against the reference curve, with a check that says no loop makes a material from less than itself." width="1848" height="850" loading="lazy"></a>
+        <figcaption>The economy tab. Blue is the simulated economy over 15 years, yellow is the curve I want. The free energy check is at the bottom.</figcaption>
+      </figure>
       <p>The bundle also exports exact floating-point test numbers written out as raw IEEE-754 bits. The Rust game server recalculates them on load so I know the server and the studio agree down to the last bit.</p>
 
       <h2 id="do-we-need-the-timer">Do we need the timer? <a class="anchor" href="#do-we-need-the-timer" aria-label="Link to Do we need the timer?">#</a></h2>
@@ -126,6 +130,11 @@
         </ul>
         <div class="dc-foot">Rule check: no extra state machine unless the player genuinely needs it. Implementation notes stay collapsed in SQLite.</div>
       </aside>
+      <p>That one is an example. This is a real one, from 22 December:</p>
+      <figure class="plate shot wide">
+        <a href="/img/studio/decision.webp"><img src="/img/studio/decision.webp" alt="Game Studio decision titled: Does a damaged ship lose its guns piece by piece? It shows the question, David's answer, the recommendation, two options and the reasoning." width="1848" height="700" loading="lazy"></a>
+        <figcaption>One question, two options, my answer. There are almost 900 of these in the database.</figcaption>
+      </figure>
 
       <p>Also, if I say something looks off in a screenshot on Tuesday, that is a comment on Tuesday's screenshot. By Friday an agent can turn it into a permanent rule for the whole game. Keeping remarks separate from recorded decisions stops that drift.</p>
 

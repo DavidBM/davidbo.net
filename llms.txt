@@ -1,6 +1,6 @@
 # David Bonet (davidbo.net)
 
-> Spanish systems engineer based in Basel, Switzerland. Building StarChad (a 32,000-system space strategy game and AI benchmark) using Game Studio, a local Rust + SQLite + MCP control room for coordinating parallel AI coding agents.
+> Spanish systems engineer based in Basel, Switzerland. Building StarChad (a 32,000-system space strategy game and AI benchmark) using Game Studio, a local Rust + SQLite + MCP control room for coordinating parallel AI coding agents. Previously CEO at Couragium and CTO at Omnea.
 
 ## Core Pages
 - [Home](https://davidbo.net/): Engineering overview, 11 live raw-WebGL2 mathematical and GPU simulations (zero libraries), StarChad, Game Studio, open tools, and bounded CTO help.
