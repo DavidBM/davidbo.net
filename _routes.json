@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/", "/starchad", "/writing/*", "/llms.txt", "/robots.txt", "/feed.xml", "/sitemap.xml", "/hit", "/stats"],
+  "exclude": []
+}
