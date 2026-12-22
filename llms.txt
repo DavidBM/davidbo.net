@@ -14,8 +14,7 @@
 - **StarChad Arena** (pre-season, rules public, first runs still to come: https://arena.starchad.com/): Long-horizon AI benchmark where models manage an entire space empire for a full game year, scored against token cost.
 - **Game Studio**: ~57,000-line Rust desktop app (`iced` + `wgpu` + SQLite + MCP) sharing one relational source of truth between human and parallel coding agents. Waitlist open for standalone self-hosted extraction (Apache-2.0 core + commercial team layer).
 - **quiet-tizen**: Agent-readable open-source toolkit for Samsung Tizen TVs (590+ GitHub stars, tested on 2025 U8000F, published under GitHub handle `jss8649`): https://github.com/jss8649/quiet-tizen
-- **acteur-rs** and **rsmq-async-rs**: open-source Rust crates (actor framework, and a Redis message queue with 740,000+ crates.io downloads): https://github.com/DavidBM
-- **UpWill**: Live iOS and Android daily planner in Rust and SQLite with Claude MCP integration: https://upwillapp.com
+- **rsmq-async-rs**: open-source Rust message queue on Redis, 740,000+ crates.io downloads: https://github.com/DavidBM/rsmq-async-rs
 
 ## Bounded Engineering Help (Basel / Zurich / Europe Remote, English or Spanish)
 David works a full-time engineering job, so all outside engagements stay strictly bounded to at most 2 hours live total per team:
