@@ -48,7 +48,7 @@
     "url": "https://davidbo.net/writing/factory-teardown-01",
     "image": "https://davidbo.net/og-teardown.png",
     "datePublished": "2026-12-20T12:00:00Z",
-    "dateModified": "2026-12-22T12:00:00Z",
+    "dateModified": "2026-12-24T12:00:00Z",
     "inLanguage": "en",
     "wordCount": 1340,
     "keywords": ["AI coding agents", "Rust", "SQLite", "MCP", "WebGPU", "Game Studio", "StarChad"],
@@ -111,8 +111,8 @@
       <p>Technologies, buildings, recipes, game rules, docs, tasks and open decisions all live there. I edit them in the desktop app. The coding agents read and edit the exact same rows over MCP. When an agent changes a recipe, I see it in my window within a second, and SQLite triggers log every change automatically.</p>
       <p>The game server never opens that authoring database directly. Studio checks every link and runs economy simulations first, then exports an immutable bundle. If a chain of recipes lets a player create free energy, the export refuses to write.</p>
       <figure class="plate shot wide">
-        <a href="/img/studio/economy.webp"><img src="/img/studio/economy.webp" alt="Game Studio economy tab: simulated output over 15 years plotted against the reference curve, with a check that says no loop makes a material from less than itself." width="1848" height="850" loading="lazy"></a>
-        <figcaption>The economy tab. Blue is the simulated economy over 15 years, yellow is the curve I want. The free energy check is at the bottom.</figcaption>
+        <a href="/img/studio/economy-checks.webp"><img src="/img/studio/economy-checks.webp" alt="Game Studio economy checks: simulated output plotted against the plan from week 1 to past year 10, above four passed checks, one of them that no recipes make more of a material than they take." width="1984" height="1216" loading="lazy"></a>
+        <figcaption>The economy checks. The solid line is the simulated economy, the dashed one is my plan. The free energy check is the third tick.</figcaption>
       </figure>
       <p>The bundle also exports exact floating-point test numbers written out as raw IEEE-754 bits. The Rust game server recalculates them on load so I know the server and the studio agree down to the last bit.</p>
 
@@ -133,8 +133,8 @@
       </aside>
       <p>That one is an example. This is a real one, from 22 December:</p>
       <figure class="plate shot wide">
-        <a href="/img/studio/decision.webp"><img src="/img/studio/decision.webp" alt="Game Studio decision titled: Does a damaged ship lose its guns piece by piece? It shows the question, David's answer, the recommendation, two options and the reasoning." width="1848" height="700" loading="lazy"></a>
-        <figcaption>One question, two options, my answer. There are almost 900 of these in the database.</figcaption>
+        <a href="/img/studio/decision-option-0.webp"><img src="/img/studio/decision-option-0.webp" alt="Game Studio decision titled: How long does it take to swap modules? The recommended option is 10 seconds a block. The chosen one is: Delete, don't build this, swaps are instant." width="1984" height="1120" loading="lazy"></a>
+        <figcaption>The agent recommended 10 seconds a block. I picked Option 0. There are more than 900 of these in the database.</figcaption>
       </figure>
 
       <p>Also, if I say something looks off in a screenshot on Tuesday, that is a comment on Tuesday's screenshot. By Friday an agent can turn it into a permanent rule for the whole game. Keeping remarks separate from recorded decisions stops that drift.</p>
