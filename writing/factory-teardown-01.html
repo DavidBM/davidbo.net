@@ -107,7 +107,7 @@
 
       <h2 id="put-the-game-in-a-database">Put the game in a database <a class="anchor" href="#put-the-game-in-a-database" aria-label="Link to Put the game in a database">#</a></h2>
       <p>Say I rename a material. I could ask an AI agent to hunt through every recipe file and fix the name. Or the recipes can just point to the material with a database foreign key.</p>
-      <p>In October I moved the design out of Markdown files and dropped my external task tracker. I wrote Game Studio in Rust with <code>iced</code> and <code>wgpu</code>. It is about 57,000 lines now, backed by one SQLite database (schema v16).</p>
+      <p>In October I moved the design out of Markdown files and dropped my external task tracker. I wrote Game Studio in Rust. The window runs on <code>gpui</code>, with <code>wgpu</code> for the 3D views. It is about 115,000 lines now, backed by one SQLite database (schema v19).</p>
       <p>Technologies, buildings, recipes, game rules, docs, tasks and open decisions all live there. I edit them in the desktop app. The coding agents read and edit the exact same rows over MCP. When an agent changes a recipe, I see it in my window within a second, and SQLite triggers log every change automatically.</p>
       <p>The game server never opens that authoring database directly. Studio checks every link and runs economy simulations first, then exports an immutable bundle. If a chain of recipes lets a player create free energy, the export refuses to write.</p>
       <figure class="plate shot wide">
